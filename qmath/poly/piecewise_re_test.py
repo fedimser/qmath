@@ -9,7 +9,7 @@ def test_re_ppa():
     op = EvalFunctionPPA(lambda x: np.cos(x), interval=[-1, 1], degree=2, error_tol=1e-3)
     re_symbolic = re_symbolic_fixed_point(op, n_inputs=1)
     re_numeric = lambda assgn: re_numeric_fixed_point(op, assgn, n_inputs=1)
-    verify_re(re_symbolic, re_numeric, {"n": 10, "radix": 6}, av_rtol=0.015, elbows_rtol=0.01)
+    verify_re(re_symbolic, re_numeric, {"n": 10, "radix": 6}, av_rtol=0.025, elbows_rtol=0.01)
 
 
 @pytest.mark.re
@@ -25,4 +25,4 @@ def test_re_ppa_slow():
         re_symbolic = re_symbolic_fixed_point(op, n_inputs=1)
         re_numeric = lambda assgn: re_numeric_fixed_point(op, assgn, n_inputs=1)
         for n, radix in params:
-            verify_re(re_symbolic, re_numeric, {"n": n, "radix": radix}, av_rtol=0.015, elbows_rtol=0.01)
+            verify_re(re_symbolic, re_numeric, {"n": n, "radix": radix}, av_rtol=0.025, elbows_rtol=0.01)

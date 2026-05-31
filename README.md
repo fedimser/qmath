@@ -119,10 +119,10 @@ developing algorithms for fault-tolerant quantum computers.
 
 ### Setup
 
-Clone repository into `/home/coder/projects` in PsiQDE instance. Then:
 
 ```
-cd /home/coder/projects/qmath
+git clone https://github.com/fedimser/qmath.git
+cd qmath
 python -m pip install -e .[dev]  # Install dependencies.
 pre-commit install               # Install pre-commit hooks.
 pytest -m smoke                  # Run tests.
