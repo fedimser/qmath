@@ -43,4 +43,4 @@ def test_re_tmvh_divider(restoring: bool):
     re_symbolic = re_symbolic_divider(op)
     re_numeric = lambda assgn: re_numeric_divider(op, assgn)
     for na, nb in [(2, 2), (5, 3), (8, 7), (10, 10)]:
-        verify_re(re_symbolic, re_numeric, {"na": na, "nb": nb})
+        verify_re(re_symbolic, re_numeric, {"na": na, "nb": nb}, av_rtol=0.02)

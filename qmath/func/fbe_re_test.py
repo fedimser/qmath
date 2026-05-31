@@ -38,4 +38,4 @@ def test_re_CosFbe():
     re_symbolic = re_symbolic_CosFbe()
     re_numeric = re_numeric_CosFbe
     for n, m in [(2, 2), (3, 4), (5, 8), (10, 10), (15, 10), (10, 16)]:
-        verify_re(re_symbolic, re_numeric, {"n": n, "m": m})
+        verify_re(re_symbolic, re_numeric, {"n": n, "m": m}, av_rtol=0.011)

@@ -16,3 +16,17 @@ jobs:
         run: pip install black
       - name: Run black
         run: black --check --diff .
+  pytest-ubuntu:
+    name: Tests (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: 'x64'
+          cache: 'pip'
+      - name: Install requirements
+        run: pip install .[dev]
+      - name: Run tests
+        run: pytest qmath
